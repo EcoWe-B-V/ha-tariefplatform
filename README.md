@@ -14,13 +14,19 @@ contract: vast, variabel of dynamisch. Stroom en gas mogen verschillen.
 
 ## Installeren
 
-[![Openen in HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=EcoWe-B-V&repository=ha-tariefplatform&category=integration)
+[![Openen in de Marketplace](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=EcoWe-B-V&repository=ha-tariefplatform&category=integration)
 
-1. Klik op de knop hierboven. Werkt die niet, open dan HACS, kies rechtsboven **Aangepaste
-   repositories** en voeg `https://github.com/EcoWe-B-V/ha-tariefplatform` toe als **Integratie**.
-2. Download **Tariefplatform** en herstart Home Assistant.
+1. Koppel je GitHub-account in **Instellingen > Marketplace**, als je dat nog niet hebt gedaan. Dat is
+   nodig voor projecten die je zelf toevoegt.
+2. Klik op de knop hierboven, of kies in de Marketplace **Toevoegen via link** (*Add from link*) en vul
+   `https://github.com/EcoWe-B-V/ha-tariefplatform` in. Installeer **Tariefplatform** en herstart Home
+   Assistant als daarom wordt gevraagd.
 3. Ga naar **Instellingen > Apparaten en diensten > Integratie toevoegen** en zoek
    **Tariefplatform**.
+
+Gebruik je Home Assistant 2026.10, dan heb je nog geen Marketplace. Installeer dan
+[HACS](https://hacs.xyz), kies daar **Aangepaste repositories** en voeg hetzelfde adres toe als
+**Integratie**.
 
 Later iets wijzigen, zoals een nieuwe prijs, kan met **Herconfigureren** in het menu van de
 integratie. Je gegevens zijn dan al ingevuld.
@@ -193,7 +199,7 @@ python -m pytest
 Hiervoor is Python 3.14 nodig. De testen draaien in een nagebootste Home Assistant, zonder internet en
 met verzonnen prijzen. Ze controleren de instelschermen, de prijzen en sensoren, uitval van de server en
 de acties voor andere systemen. Op GitHub draaien ze bij elke push, samen met de controles van Home
-Assistant (hassfest) en HACS.
+Assistant (hassfest) en de Marketplace (HACS).
 
 ## Licentie
 
