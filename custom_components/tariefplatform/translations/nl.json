@@ -1,0 +1,260 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Je energiecontract",
+        "description": "Kies per soort energie welk contract je hebt. Stroom en gas mogen verschillen.",
+        "data": {
+          "name": "Naam",
+          "electricity": "Stroomcontract",
+          "feedin": "Ik lever stroom terug",
+          "gas": "Gascontract"
+        }
+      },
+      "server": {
+        "title": "Tariefplatform-server",
+        "description": "Dynamische prijzen komen van een Tariefplatform-server.",
+        "data": {
+          "url": "Adres van de server"
+        },
+        "data_description": {
+          "url": "Standaard {example}. Draai je zelf een server, vul dan dat adres in."
+        }
+      },
+      "electricity_own": {
+        "title": "Stroomprijs",
+        "description": "Vul prijzen in **inclusief btw en energiebelasting**, zoals de totaalprijs per kWh op je contract. Verandert de energiebelasting op 1 januari, dan wordt de prijs vanzelf aangepast.",
+        "data": {
+          "price_normal": "Prijs (normaal of enkel tarief)",
+          "price_low": "Prijs daltarief",
+          "low_start": "Daltarief begint om",
+          "low_end": "Daltarief eindigt om",
+          "low_weekend": "Het hele weekend is daltarief",
+          "tariff_sensor": "Tariefsensor van je slimme meter",
+          "feedin_price": "Terugleververgoeding",
+          "feedin_cost": "Terugleverkosten"
+        },
+        "data_description": {
+          "price_low": "Laat leeg bij een enkeltarief.",
+          "low_start": "Meestal 23:00. In delen van Noord-Brabant en Limburg is dat 21:00.",
+          "tariff_sensor": "Aanbevolen bij dag- en daltarief: de meter weet precies welk tarief geldt, ook op feestdagen. Werkt met HomeWizard en DSMR.",
+          "feedin_price": "Per teruggeleverde kWh, zoals op je contract.",
+          "feedin_cost": "Kosten per teruggeleverde kWh. Deze gaan van de vergoeding af. Een vast bedrag per maand telt hier niet mee."
+        }
+      },
+      "electricity_dynamic": {
+        "title": "Dynamisch stroomcontract",
+        "description": "Kies je leverancier. Wijkt je eigen contract af, vul dan je eigen bedragen in. Alle bedragen zijn inclusief btw.",
+        "data": {
+          "supplier": "Leverancier",
+          "markup": "Eigen opslag per kWh",
+          "resolution": "Afrekening",
+          "feedin_adjustment": "Eigen toeslag of aftrek bij teruglevering",
+          "feedin_vat": "Vergoeding is inclusief btw"
+        },
+        "data_description": {
+          "markup": "Laat leeg om de opslag van de leverancier te gebruiken.",
+          "feedin_adjustment": "Bedrag boven de marktprijs (positief) of eronder (negatief). Laat leeg om de regel van de leverancier te gebruiken."
+        }
+      },
+      "gas_own": {
+        "title": "Gasprijs",
+        "description": "Vul de prijs in **inclusief btw en energiebelasting**, zoals de totaalprijs per m³ op je contract.",
+        "data": {
+          "price_gas": "Prijs per m³"
+        }
+      },
+      "gas_dynamic": {
+        "title": "Dynamisch gascontract",
+        "data": {
+          "gas_supplier": "Leverancier",
+          "gas_markup": "Eigen opslag per m³"
+        },
+        "data_description": {
+          "gas_markup": "Inclusief btw. Laat leeg om de opslag van de leverancier te gebruiken."
+        }
+      }
+    },
+    "error": {
+      "no_contract": "Kies minstens één contract.",
+      "invalid_url": "Dit is geen geldig adres.",
+      "cannot_connect": "De server reageert niet of geeft geen geldig antwoord.",
+      "unsupported_server": "Deze serverversie past niet bij de integratie. Werk een van beide bij.",
+      "markup_needed": "Van deze leverancier is geen opslag bekend. Vul je eigen opslag in.",
+      "adjustment_needed": "Van deze leverancier is geen terugleverregel bekend. Vul je eigen bedrag in."
+    },
+    "abort": {
+      "reconfigure_successful": "Je contract is aangepast."
+    }
+  },
+  "selector": {
+    "contract": {
+      "options": {
+        "fixed": "Vast",
+        "variable": "Variabel",
+        "dynamic": "Dynamisch",
+        "none": "Geen"
+      }
+    },
+    "resolution": {
+      "options": {
+        "auto": "Zoals de leverancier",
+        "15": "Per kwartier",
+        "60": "Per uur"
+      }
+    },
+    "minutes": {
+      "options": {
+        "15": "Kwartier",
+        "30": "Half uur",
+        "60": "Uur"
+      }
+    },
+    "price": {
+      "options": {
+        "consumption": "Stroom afnemen",
+        "feedin": "Terugleveren"
+      }
+    },
+    "prefer": {
+      "options": {
+        "lowest": "Laagste prijs",
+        "highest": "Hoogste prijs"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "electricity_price": {
+        "name": "Stroomprijs"
+      },
+      "feedin_price": {
+        "name": "Terugleverprijs"
+      },
+      "gas_price": {
+        "name": "Gasprijs"
+      },
+      "market_price": {
+        "name": "Beursprijs stroom"
+      },
+      "average_today": {
+        "name": "Gemiddelde stroomprijs vandaag"
+      },
+      "lowest_today": {
+        "name": "Laagste stroomprijs vandaag"
+      },
+      "highest_today": {
+        "name": "Hoogste stroomprijs vandaag"
+      },
+      "cheapest_block": {
+        "name": "Start goedkoopste drie uur"
+      },
+      "forecast": {
+        "name": "Verwachte stroomprijs"
+      },
+      "status": {
+        "name": "Status prijzen",
+        "state": {
+          "ok": "Actueel",
+          "fallback": "Reservebron",
+          "stale": "Verouderd",
+          "unavailable": "Geen prijzen",
+          "offline": "Server onbereikbaar"
+        }
+      }
+    }
+  },
+  "issues": {
+    "review_tariffs": {
+      "title": "Controleer de tarieven van {supplier}",
+      "description": "De tarieven van {supplier} zijn voor het laatst in een vorig jaar gecontroleerd. Rond 1 januari veranderen leveranciers vaak hun opslag en terugleverregels.\n\nVergelijk ze met je contract. Kloppen ze niet, open dan **{entry}** bij Instellingen > Apparaten en diensten, kies **Herconfigureren** en vul je eigen bedragen in."
+    }
+  },
+  "services": {
+    "get_prices": {
+      "name": "Prijzen ophalen",
+      "description": "Geeft de stroomprijzen per periode, in dezelfde vorm voor elk contract. Voor batterijsturing, laadsoftware en eigen automatiseringen.",
+      "fields": {
+        "config_entry": {
+          "name": "Contract",
+          "description": "Alleen nodig als je meer dan één stroomcontract hebt ingesteld."
+        },
+        "start": {
+          "name": "Vanaf",
+          "description": "Standaard nu."
+        },
+        "end": {
+          "name": "Tot",
+          "description": "Standaard tot de laatste bekende prijs."
+        },
+        "resolution": {
+          "name": "Lengte per periode",
+          "description": "Standaard zoals je contract afrekent."
+        },
+        "include_forecast": {
+          "name": "Met verwachting",
+          "description": "Voeg verwachte prijzen toe na de laatste bekende prijs. Alleen bij een dynamisch contract."
+        },
+        "utc": {
+          "name": "Tijden in UTC",
+          "description": "Voor systemen die dat vragen, zoals evcc. Anders krijg je lokale tijd."
+        }
+      }
+    },
+    "find_period": {
+      "name": "Beste moment zoeken",
+      "description": "Zoekt het goedkoopste of duurste moment voor iets dat een bepaalde tijd duurt, zoals een auto laden of een batterij ontladen.",
+      "fields": {
+        "duration": {
+          "name": "Duur",
+          "description": "Hoe lang het duurt."
+        },
+        "earliest": {
+          "name": "Niet eerder dan",
+          "description": "Standaard nu."
+        },
+        "latest": {
+          "name": "Klaar voor",
+          "description": "Standaard tot de laatste bekende prijs."
+        },
+        "price": {
+          "name": "Prijs",
+          "description": "Kijk naar wat stroom kost of naar wat terugleveren oplevert."
+        },
+        "prefer": {
+          "name": "Voorkeur",
+          "description": "Standaard de laagste prijs, en bij terugleveren de hoogste."
+        },
+        "consecutive": {
+          "name": "Aaneengesloten",
+          "description": "Zet uit als het in delen mag. Dat is vaak goedkoper."
+        },
+        "include_forecast": {
+          "name": "Met verwachting",
+          "description": "Kijk ook naar verwachte prijzen. Het plan kan dan later nog veranderen."
+        },
+        "config_entry": {
+          "name": "Contract",
+          "description": "Alleen nodig als je meer dan één stroomcontract hebt ingesteld."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "no_entry": {
+      "message": "Er is geen stroomcontract gevonden."
+    },
+    "choose_entry": {
+      "message": "Er zijn meerdere stroomcontracten. Kies er één bij Contract."
+    },
+    "not_loaded": {
+      "message": "Dit contract is nu niet geladen."
+    },
+    "end_before_start": {
+      "message": "Het einde moet na het begin liggen."
+    },
+    "no_duration": {
+      "message": "De duur moet langer dan nul zijn."
+    }
+  }
+}

@@ -1,0 +1,260 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Your energy contract",
+        "description": "Choose the contract you have for each type of energy. Electricity and gas can differ.",
+        "data": {
+          "name": "Name",
+          "electricity": "Electricity contract",
+          "feedin": "I feed electricity into the grid",
+          "gas": "Gas contract"
+        }
+      },
+      "server": {
+        "title": "Tariefplatform server",
+        "description": "Dynamic prices come from a Tariefplatform server.",
+        "data": {
+          "url": "Address of the server"
+        },
+        "data_description": {
+          "url": "{example} by default. Enter your own address if you run a server yourself."
+        }
+      },
+      "electricity_own": {
+        "title": "Electricity price",
+        "description": "Enter prices **including VAT and energy tax**, like the total price per kWh on your contract. If the energy tax changes on 1 January, the price is corrected automatically.",
+        "data": {
+          "price_normal": "Price (normal or single tariff)",
+          "price_low": "Low tariff price",
+          "low_start": "Low tariff starts at",
+          "low_end": "Low tariff ends at",
+          "low_weekend": "Low tariff all weekend",
+          "tariff_sensor": "Tariff sensor of your smart meter",
+          "feedin_price": "Feed-in compensation",
+          "feedin_cost": "Feed-in costs"
+        },
+        "data_description": {
+          "price_low": "Leave empty for a single tariff.",
+          "low_start": "Usually 23:00. In parts of Noord-Brabant and Limburg it is 21:00.",
+          "tariff_sensor": "Recommended with a low tariff: the meter knows exactly which tariff applies, also on public holidays. Works with HomeWizard and DSMR.",
+          "feedin_price": "Per kWh you feed in, as on your contract.",
+          "feedin_cost": "Costs per kWh you feed in. They are deducted from the compensation. A fixed monthly amount is not included here."
+        }
+      },
+      "electricity_dynamic": {
+        "title": "Dynamic electricity contract",
+        "description": "Choose your supplier. Enter your own amounts if your contract differs. All amounts include VAT.",
+        "data": {
+          "supplier": "Supplier",
+          "markup": "Own markup per kWh",
+          "resolution": "Billing period",
+          "feedin_adjustment": "Own feed-in surcharge or deduction",
+          "feedin_vat": "Compensation includes VAT"
+        },
+        "data_description": {
+          "markup": "Leave empty to use the supplier's markup.",
+          "feedin_adjustment": "Amount above (positive) or below (negative) the market price. Leave empty to use the supplier's rule."
+        }
+      },
+      "gas_own": {
+        "title": "Gas price",
+        "description": "Enter the price **including VAT and energy tax**, like the total price per m³ on your contract.",
+        "data": {
+          "price_gas": "Price per m³"
+        }
+      },
+      "gas_dynamic": {
+        "title": "Dynamic gas contract",
+        "data": {
+          "gas_supplier": "Supplier",
+          "gas_markup": "Own markup per m³"
+        },
+        "data_description": {
+          "gas_markup": "Including VAT. Leave empty to use the supplier's markup."
+        }
+      }
+    },
+    "error": {
+      "no_contract": "Choose at least one contract.",
+      "invalid_url": "This is not a valid address.",
+      "cannot_connect": "The server does not respond or gives no valid answer.",
+      "unsupported_server": "This server version does not match the integration. Update one of them.",
+      "markup_needed": "No markup is known for this supplier. Enter your own markup.",
+      "adjustment_needed": "No feed-in rule is known for this supplier. Enter your own amount."
+    },
+    "abort": {
+      "reconfigure_successful": "Your contract has been changed."
+    }
+  },
+  "selector": {
+    "contract": {
+      "options": {
+        "fixed": "Fixed",
+        "variable": "Variable",
+        "dynamic": "Dynamic",
+        "none": "None"
+      }
+    },
+    "resolution": {
+      "options": {
+        "auto": "Same as the supplier",
+        "15": "Per quarter hour",
+        "60": "Per hour"
+      }
+    },
+    "minutes": {
+      "options": {
+        "15": "Quarter hour",
+        "30": "Half hour",
+        "60": "Hour"
+      }
+    },
+    "price": {
+      "options": {
+        "consumption": "Using electricity",
+        "feedin": "Feeding in"
+      }
+    },
+    "prefer": {
+      "options": {
+        "lowest": "Lowest price",
+        "highest": "Highest price"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "electricity_price": {
+        "name": "Electricity price"
+      },
+      "feedin_price": {
+        "name": "Feed-in price"
+      },
+      "gas_price": {
+        "name": "Gas price"
+      },
+      "market_price": {
+        "name": "Electricity market price"
+      },
+      "average_today": {
+        "name": "Average electricity price today"
+      },
+      "lowest_today": {
+        "name": "Lowest electricity price today"
+      },
+      "highest_today": {
+        "name": "Highest electricity price today"
+      },
+      "cheapest_block": {
+        "name": "Start of cheapest three hours"
+      },
+      "forecast": {
+        "name": "Expected electricity price"
+      },
+      "status": {
+        "name": "Price status",
+        "state": {
+          "ok": "Up to date",
+          "fallback": "Backup source",
+          "stale": "Outdated",
+          "unavailable": "No prices",
+          "offline": "Server unreachable"
+        }
+      }
+    }
+  },
+  "issues": {
+    "review_tariffs": {
+      "title": "Check the tariffs of {supplier}",
+      "description": "The tariffs of {supplier} were last checked in an earlier year. Suppliers often change their markup and feed-in rules around 1 January.\n\nCompare them with your contract. If they are wrong, open **{entry}** under Settings > Devices & services, choose **Reconfigure** and enter your own amounts."
+    }
+  },
+  "services": {
+    "get_prices": {
+      "name": "Get prices",
+      "description": "Returns the electricity prices per period, in the same form for every contract. For battery control, charging software and your own automations.",
+      "fields": {
+        "config_entry": {
+          "name": "Contract",
+          "description": "Only needed if you have set up more than one electricity contract."
+        },
+        "start": {
+          "name": "From",
+          "description": "Now by default."
+        },
+        "end": {
+          "name": "Until",
+          "description": "Until the last known price by default."
+        },
+        "resolution": {
+          "name": "Length per period",
+          "description": "As your contract is billed by default."
+        },
+        "include_forecast": {
+          "name": "Include forecast",
+          "description": "Add expected prices after the last known price. Only for a dynamic contract."
+        },
+        "utc": {
+          "name": "Times in UTC",
+          "description": "For systems that need it, such as evcc. Otherwise you get local time."
+        }
+      }
+    },
+    "find_period": {
+      "name": "Find best moment",
+      "description": "Finds the cheapest or most expensive moment for something that takes a certain time, such as charging a car or discharging a battery.",
+      "fields": {
+        "duration": {
+          "name": "Duration",
+          "description": "How long it takes."
+        },
+        "earliest": {
+          "name": "Not before",
+          "description": "Now by default."
+        },
+        "latest": {
+          "name": "Ready by",
+          "description": "Until the last known price by default."
+        },
+        "price": {
+          "name": "Price",
+          "description": "Look at what electricity costs or at what feeding in yields."
+        },
+        "prefer": {
+          "name": "Preference",
+          "description": "The lowest price by default, and the highest for feeding in."
+        },
+        "consecutive": {
+          "name": "In one go",
+          "description": "Turn off if it may be split. That is often cheaper."
+        },
+        "include_forecast": {
+          "name": "Include forecast",
+          "description": "Also look at expected prices. The plan can then still change later."
+        },
+        "config_entry": {
+          "name": "Contract",
+          "description": "Only needed if you have set up more than one electricity contract."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "no_entry": {
+      "message": "No electricity contract was found."
+    },
+    "choose_entry": {
+      "message": "There are several electricity contracts. Choose one at Contract."
+    },
+    "not_loaded": {
+      "message": "This contract is not loaded right now."
+    },
+    "end_before_start": {
+      "message": "The end must be after the start."
+    },
+    "no_duration": {
+      "message": "The duration must be longer than zero."
+    }
+  }
+}

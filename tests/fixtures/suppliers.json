@@ -1,0 +1,300 @@
+{
+ "suppliers": [
+  {
+   "id": "anwb",
+   "name": "ANWB Energie",
+   "website": "https://voorbeeld.nl",
+   "billing_resolution_minutes": 60,
+   "notes": null,
+   "tariffs": {
+    "electricity_markup": {
+     "value": 0.018,
+     "source": "energieprijzen-nl",
+     "checked_at": "2026-11-23",
+     "url": "https://voorbeeld.nl",
+     "review": false
+    },
+    "electricity_fixed_month": {
+     "value": 6.99,
+     "source": "energieprijzen-nl",
+     "checked_at": "2026-11-23",
+     "url": "https://voorbeeld.nl",
+     "review": false
+    },
+    "gas_markup": {
+     "value": 0.08,
+     "source": "energieprijzen-nl",
+     "checked_at": "2026-11-23",
+     "url": "https://voorbeeld.nl",
+     "review": false
+    },
+    "gas_fixed_month": {
+     "value": 5.99,
+     "source": "energieprijzen-nl",
+     "checked_at": "2026-11-23",
+     "url": "https://voorbeeld.nl",
+     "review": false
+    },
+    "feedin": {
+     "value": {
+      "type": "market",
+      "adjustment": 0.0,
+      "floor_zero": false
+     },
+     "source": "energieprijzen-nl",
+     "checked_at": "2026-11-23",
+     "url": "https://voorbeeld.nl",
+     "review": false
+    }
+   },
+   "differences": [
+    {
+     "field": "electricity_markup",
+     "used": 0.018,
+     "used_source": "energieprijzen-nl",
+     "other": 0.02,
+     "other_source": "slimhuys",
+     "other_checked_at": "2025-12-17"
+    },
+    {
+     "field": "gas_markup",
+     "used": 0.08,
+     "used_source": "energieprijzen-nl",
+     "other": 0.0591,
+     "other_source": "slimhuys",
+     "other_checked_at": "2025-12-17"
+    }
+   ]
+  },
+  {
+   "id": "eneco",
+   "name": "Eneco",
+   "website": null,
+   "billing_resolution_minutes": 15,
+   "notes": null,
+   "tariffs": {
+    "electricity_markup": {
+     "value": 0.02257,
+     "source": "slimhuys",
+     "checked_at": "2026-11-27",
+     "url": "https://voorbeeld.nl",
+     "review": false
+    },
+    "electricity_fixed_month": {
+     "value": 6.99,
+     "source": "slimhuys",
+     "checked_at": "2026-11-27",
+     "url": "https://voorbeeld.nl",
+     "review": false
+    },
+    "gas_markup": {
+     "value": 0.0998,
+     "source": "slimhuys",
+     "checked_at": "2026-11-27",
+     "url": "https://voorbeeld.nl",
+     "review": false
+    },
+    "gas_fixed_month": null,
+    "feedin": {
+     "value": {
+      "type": "market",
+      "adjustment": 0.0,
+      "floor_zero": true
+     },
+     "source": "slimhuys",
+     "checked_at": "2026-11-27",
+     "url": "https://voorbeeld.nl",
+     "review": false
+    }
+   },
+   "differences": []
+  },
+  {
+   "id": "raadsel",
+   "name": "Raadsel",
+   "website": null,
+   "billing_resolution_minutes": 15,
+   "notes": null,
+   "tariffs": {
+    "electricity_markup": {
+     "value": 0.03,
+     "source": "slimhuys",
+     "checked_at": "2026-11-27",
+     "url": "https://voorbeeld.nl",
+     "review": false
+    },
+    "electricity_fixed_month": {
+     "value": 6.99,
+     "source": "slimhuys",
+     "checked_at": "2026-11-27",
+     "url": "https://voorbeeld.nl",
+     "review": false
+    },
+    "gas_markup": null,
+    "gas_fixed_month": null,
+    "feedin": null
+   },
+   "differences": []
+  },
+  {
+   "id": "tibber",
+   "name": "Tibber",
+   "website": "https://voorbeeld.nl",
+   "billing_resolution_minutes": 15,
+   "notes": null,
+   "tariffs": {
+    "electricity_markup": {
+     "value": 0.018,
+     "source": "energieprijzen-nl",
+     "checked_at": "2026-12-21",
+     "url": "https://voorbeeld.nl",
+     "review": false
+    },
+    "electricity_fixed_month": {
+     "value": 6.99,
+     "source": "energieprijzen-nl",
+     "checked_at": "2026-12-21",
+     "url": "https://voorbeeld.nl",
+     "review": false
+    },
+    "gas_markup": {
+     "value": 0.08,
+     "source": "energieprijzen-nl",
+     "checked_at": "2026-12-21",
+     "url": "https://voorbeeld.nl",
+     "review": false
+    },
+    "gas_fixed_month": {
+     "value": 5.99,
+     "source": "energieprijzen-nl",
+     "checked_at": "2026-12-21",
+     "url": "https://voorbeeld.nl",
+     "review": false
+    },
+    "feedin": {
+     "value": {
+      "type": "market",
+      "adjustment": -0.018,
+      "floor_zero": false
+     },
+     "source": "energieprijzen-nl",
+     "checked_at": "2026-12-21",
+     "url": "https://voorbeeld.nl",
+     "review": false
+    }
+   },
+   "differences": [
+    {
+     "field": "gas_markup",
+     "used": 0.08,
+     "used_source": "energieprijzen-nl",
+     "other": 0.0749,
+     "other_source": "slimhuys",
+     "other_checked_at": "2026-11-27"
+    }
+   ]
+  },
+  {
+   "id": "vast",
+   "name": "Vast",
+   "website": null,
+   "billing_resolution_minutes": 15,
+   "notes": null,
+   "tariffs": {
+    "electricity_markup": {
+     "value": 0.03,
+     "source": "slimhuys",
+     "checked_at": "2026-11-27",
+     "url": "https://voorbeeld.nl",
+     "review": false
+    },
+    "electricity_fixed_month": {
+     "value": 6.99,
+     "source": "slimhuys",
+     "checked_at": "2026-11-27",
+     "url": "https://voorbeeld.nl",
+     "review": false
+    },
+    "gas_markup": null,
+    "gas_fixed_month": null,
+    "feedin": {
+     "value": {
+      "type": "fixed",
+      "rate": 0.08
+     },
+     "source": "slimhuys",
+     "checked_at": "2026-11-27",
+     "url": "https://voorbeeld.nl",
+     "review": false
+    }
+   },
+   "differences": []
+  },
+  {
+   "id": "zonneplan",
+   "name": "Zonneplan",
+   "website": "https://voorbeeld.nl",
+   "billing_resolution_minutes": 15,
+   "notes": null,
+   "tariffs": {
+    "electricity_markup": {
+     "value": 0.02,
+     "source": "energieprijzen-nl",
+     "checked_at": "2026-09-24",
+     "url": "https://voorbeeld.nl",
+     "review": false
+    },
+    "electricity_fixed_month": {
+     "value": 6.99,
+     "source": "energieprijzen-nl",
+     "checked_at": "2026-09-24",
+     "url": "https://voorbeeld.nl",
+     "review": false
+    },
+    "gas_markup": {
+     "value": 0.08,
+     "source": "energieprijzen-nl",
+     "checked_at": "2026-09-24",
+     "url": "https://voorbeeld.nl",
+     "review": false
+    },
+    "gas_fixed_month": {
+     "value": 5.99,
+     "source": "energieprijzen-nl",
+     "checked_at": "2026-09-24",
+     "url": "https://voorbeeld.nl",
+     "review": false
+    },
+    "feedin": {
+     "value": {
+      "type": "market",
+      "adjustment": 0.02,
+      "floor_zero": false
+     },
+     "source": "energieprijzen-nl",
+     "checked_at": "2026-09-24",
+     "url": "https://voorbeeld.nl",
+     "review": false
+    }
+   },
+   "differences": []
+  }
+ ],
+ "unit": "EUR incl. btw",
+ "attribution": {
+  "license_url": "https://creativecommons.org/licenses/by/4.0/deed.nl",
+  "changes": "Bronnen samengevoegd, omgerekend en afgerond",
+  "sources": [
+   {
+    "text": "Bron: energieprijzen-nl, met gegevens van CBS en Belastingdienst",
+    "url": "https://github.com/zhinees/energieprijzen-nl",
+    "license": "CC BY 4.0"
+   },
+   {
+    "text": "Bron: SlimHuys.nl (stroomprijzen via ENTSO-E)",
+    "url": "https://slimhuys.nl",
+    "license": "CC BY 4.0 (leverancierstarieven)"
+   }
+  ]
+ }
+}

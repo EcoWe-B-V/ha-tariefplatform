@@ -1,0 +1,56 @@
+get_prices:
+  fields:
+    config_entry: &entry
+      selector:
+        config_entry:
+          integration: tariefplatform
+    start:
+      selector:
+        datetime:
+    end:
+      selector:
+        datetime:
+    resolution:
+      selector:
+        select:
+          translation_key: minutes
+          options: ["15", "30", "60"]
+    include_forecast: &forecast
+      default: false
+      selector:
+        boolean:
+    utc:
+      default: false
+      selector:
+        boolean:
+
+find_period:
+  fields:
+    duration:
+      required: true
+      example: "03:00:00"
+      selector:
+        duration:
+    earliest:
+      selector:
+        datetime:
+    latest:
+      selector:
+        datetime:
+    price:
+      default: consumption
+      selector:
+        select:
+          translation_key: price
+          options: [consumption, feedin]
+    prefer:
+      selector:
+        select:
+          translation_key: prefer
+          options: [lowest, highest]
+    consecutive:
+      default: true
+      selector:
+        boolean:
+    include_forecast: *forecast
+    config_entry: *entry

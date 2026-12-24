@@ -1,0 +1,13 @@
+{
+  "domain": "tariefplatform",
+  "name": "Tariefplatform",
+  "codeowners": ["@TinyNewt"],
+  "config_flow": true,
+  "documentation": "https://github.com/EcoWe-B-V/ha-tariefplatform",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/EcoWe-B-V/ha-tariefplatform/issues",
+  "loggers": ["custom_components.tariefplatform"],
+  "requirements": [],
+  "version": "0.1.0"
+}
