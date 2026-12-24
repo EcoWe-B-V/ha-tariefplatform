@@ -14,8 +14,10 @@ contract: vast, variabel of dynamisch. Stroom en gas mogen verschillen.
 
 ## Installeren
 
-1. Open HACS, kies rechtsboven **Aangepaste repositories** en voeg
-   `https://github.com/EcoWe-B-V/ha-tariefplatform` toe als **Integratie**.
+[![Openen in HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=EcoWe-B-V&repository=ha-tariefplatform&category=integration)
+
+1. Klik op de knop hierboven. Werkt die niet, open dan HACS, kies rechtsboven **Aangepaste
+   repositories** en voeg `https://github.com/EcoWe-B-V/ha-tariefplatform` toe als **Integratie**.
 2. Download **Tariefplatform** en herstart Home Assistant.
 3. Ga naar **Instellingen > Apparaten en diensten > Integratie toevoegen** en zoek
    **Tariefplatform**.
@@ -179,6 +181,19 @@ integratie nodig, dus een update hier breekt jouw integratie niet zolang de veld
 Dynamische prijzen komen via de server van Kiesbeter, SlimHuys, energieprijzen-nl en
 stroomprijsvoorspeller. De gebruikte bronnen en licenties staan bij elke sensor als bronvermelding.
 Dit project is niet verbonden aan deze bronnen of aan energieleveranciers.
+
+## Testen
+
+```bash
+pip install -r requirements-test.txt
+ruff check .
+python -m pytest
+```
+
+Hiervoor is Python 3.14 nodig. De testen draaien in een nagebootste Home Assistant, zonder internet en
+met verzonnen prijzen. Ze controleren de instelschermen, de prijzen en sensoren, uitval van de server en
+de acties voor andere systemen. Op GitHub draaien ze bij elke push, samen met de controles van Home
+Assistant (hassfest) en HACS.
 
 ## Licentie
 
