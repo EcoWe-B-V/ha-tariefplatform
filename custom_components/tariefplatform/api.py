@@ -35,19 +35,29 @@ class TariefplatformClient:
         """Remember where the server is."""
         self._session = session
         self._url = url
+        # The last answer per address, so an unchanged answer need not be sent again.
+        self._last: dict[str, tuple[str, dict[str, Any]]] = {}
 
     async def _get(self, path: str) -> dict[str, Any]:
+        last = self._last.get(path)
         try:
             async with self._session.get(
-                f"{self._url}/v1/{path}", timeout=ClientTimeout(total=20)
+                f"{self._url}/v1/{path}",
+                headers={"If-None-Match": last[0]} if last else None,
+                timeout=ClientTimeout(total=20),
             ) as response:
+                if last and response.status == 304:
+                    return last[1]
                 if response.status != 200:
                     raise ApiError(f"HTTP {response.status}")
                 body = await response.json(content_type=None)
+                etag = response.headers.get("ETag")
         except (TimeoutError, ClientError, ValueError) as err:
             raise ApiError(f"{type(err).__name__}: {err}") from err
         if not isinstance(body, dict):
             raise ApiError("unexpected answer")
+        if etag:
+            self._last[path] = (etag, body)
         return body
 
     async def snapshot(self) -> dict[str, Any]:

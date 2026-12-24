@@ -13,7 +13,7 @@ from custom_components.tariefplatform.diagnostics import (
     async_get_config_entry_diagnostics,
 )
 
-from .conftest import DYNAMIC, FIXED
+from .conftest import DYNAMIC, FIXED, URL
 
 TAX = 0.09161 * 1.21
 PRICE, FEEDIN, GAS = (f"sensor.energie_{n}" for n in ("electricity_price", "feed_in_price", "gas_price"))
@@ -186,3 +186,17 @@ async def test_remove_cleans_up(hass, server, setup, hass_storage, freezer):
     assert await hass.config_entries.async_remove(entry.entry_id)
     await hass.async_block_till_done()
     assert f"{DOMAIN}.{entry.entry_id}" not in hass_storage
+
+
+async def test_unchanged_answer_is_not_sent_again(hass, server, setup, freezer):
+    server.mock.clear_requests()
+    server.mock.get(f"{URL}/v1/suppliers", json=server.suppliers)
+    server.mock.get(f"{URL}/v1/snapshot", json=server.snapshot, headers={"ETag": 'W/"abc"'})
+    await setup(DYNAMIC)
+    server.mock.clear_requests()
+    server.mock.get(f"{URL}/v1/snapshot", status=304)
+    await tick(hass, freezer, dt_util.utcnow() + timedelta(minutes=16))
+    _, _, _, headers = server.mock.mock_calls[-1]
+    assert headers["If-None-Match"] == 'W/"abc"'
+    assert hass.states.get(STATUS).state == "ok"
+    assert value(hass, PRICE) > 0
